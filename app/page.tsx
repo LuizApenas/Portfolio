@@ -2,16 +2,11 @@
 
 import { useState } from "react";
 import {
-  Check,
   ChevronDown,
   ChevronUp,
-  Copy,
   ExternalLink,
   Mail,
   MessageCircle,
-  Moon,
-  Printer,
-  Sun,
 } from "lucide-react";
 import {
   education,
@@ -33,8 +28,6 @@ export default function PortfolioPage() {
   const [tabs, setTabs] = useState<Record<string, TabMode>>({});
   const [openProjects, setOpenProjects] = useState<Record<string, boolean>>({});
   const [openExp, setOpenExp] = useState<Record<string, boolean>>({});
-  const [copied, setCopied] = useState(false);
-  const [darkNeon, setDarkNeon] = useState(true);
 
   const toggleProject = (id: string) => {
     setOpenProjects((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -52,12 +45,6 @@ export default function PortfolioPage() {
   );
 
   const getTab = (id: string): TabMode => tabs[id] ?? "highlights";
-
-  const handleCopyEmail = async () => {
-    await navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const renderProject = (project: ProjectItem, idx: number, prefix: string) => {
     const mode = getTab(project.id);
@@ -193,45 +180,9 @@ export default function PortfolioPage() {
   };
 
   return (
-    <div className="pt-theme-wrap" data-theme={darkNeon ? "dark" : "light"}>
+    <div className="pt-theme-wrap" data-theme="dark">
       <div className="pt-shell">
         <div className="pt-window">
-          <div className="pt-window-bar">
-            <div className="pt-window-left">
-              <div className="pt-dots" aria-hidden="true">
-                <span className="pt-dot r" />
-                <span className="pt-dot y" />
-                <span className="pt-dot g" />
-              </div>
-              <span className="pt-window-title">
-                luiz-felipe / curriculo.md (read-only)
-              </span>
-            </div>
-
-            <div className="pt-window-actions">
-              <button
-                type="button"
-                onClick={() => setDarkNeon((prev) => !prev)}
-                className="pt-btn"
-              >
-                {darkNeon ? <Sun size={13} /> : <Moon size={13} />}
-                {darkNeon ? "tema creme" : "dark neon"}
-              </button>
-              <button type="button" onClick={handleCopyEmail} className="pt-btn">
-                {copied ? <Check size={13} /> : <Copy size={13} />}
-                {copied ? "e-mail copiado" : "copiar e-mail"}
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="pt-btn primary"
-              >
-                <Printer size={13} />
-                imprimir / pdf
-              </button>
-            </div>
-          </div>
-
           <nav className="pt-cmd-strip" aria-label="Navegação rápida">
             <span className="pt-prompt">luiz@portfolio:~$</span>
             <div className="pt-cmd-links">
